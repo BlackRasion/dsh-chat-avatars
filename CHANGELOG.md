@@ -2,6 +2,21 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。
 
+## [0.1.4] - 2026-11-01
+
+### 修复
+
+- **大尺寸头像压住「已编辑 N 个文件」卡片**：头像为绝对定位伪元素（`top:2px`），消息行只预留水平
+  padding；单行 assistant 消息行高仅 24px，尺寸 >34px 时头像会向下溢出，覆盖紧随的 turn-tail 卡片
+  （response 后行距 12px）。默认 32px 恰好差 2px 不压，故仅在大尺寸出现。现在显示头像的行按
+  `size + 2px` 预留 `min-height`，并把短 assistant 行改为纵向 flex 居中，让头像与文字中心对齐、
+  空白均匀分布；reasoning / 过程成员 / first-per-turn 未标记 / 窄屏行不预留。用户/steering 行
+  同样预留（自然高度 78px 当前不生效）。
+
+### 兼容性
+
+- 无存储/契约变更；schema 仍为 v2；dsh 支持范围（`>=0.2.1-rc.2 <0.3.0`）不变。
+
 ## [0.1.3] - 2026-10-24
 
 ### 修复

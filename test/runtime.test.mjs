@@ -163,6 +163,12 @@ test('apply 注入 data-plugin 样式并发布存储诊断', async () => {
     '.dsh-av-tag-weak',
     '.dsh-av-slider',
     'data-dsh-av-anim-assistant',
+    'min-height: calc((var(--dsh-av-user-size, 0px) + 2px) * var(--dsh-av-user-show, 0))',
+    'min-height: calc((var(--dsh-av-assistant-size, 0px) + 2px) * var(--dsh-av-assistant-show, 0))',
+    ':not([data-chat-group-part="reasoning"]):not([data-turn-process-member])',
+    'justify-content: center',
+    '[data-chat-group-part="reasoning"]:not([hidden]):not([hidden] *) { min-height: 0; }',
+    '[data-turn-process-member]:not([hidden]):not([hidden] *) { padding-left: 0; min-height: 0; }',
     'prefers-reduced-motion: reduce'
   ]) {
     assert.ok(node.textContent.includes(fragment), 'CSS 应包含: ' + fragment);
