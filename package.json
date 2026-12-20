@@ -1,6 +1,6 @@
 {
   "name": "dsh-chat-avatars",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0",
   "icon": "./icon.svg",
   "repository": { "type": "git", "url": "git+https://github.com/BlackRasion/dsh-chat-avatars.git" },
   "homepage": "https://github.com/BlackRasion/dsh-chat-avatars#readme",

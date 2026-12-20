@@ -1,11 +1,13 @@
 <div align="center">
-  <img src="icon.svg" width="84" alt="">
+  <img src="icon.svg" width="84" alt="眨眼比耶的蓝色大肥鱼，发梢卷成鲸尾">
   <h1>头像工坊 · Avatar Studio</h1>
   <p>给你的 DeepSeek Harness 团队一张熟悉的脸。</p>
   <p><a href="#安装">安装</a> · <a href="docs/guide.zh.md">使用指南</a> · <a href="docs/guide.md">English</a> · <a href="https://github.com/BlackRasion/dsh-chat-avatars/releases">版本下载</a></p>
 </div>
 
-![一拍即合。两张头像靠近击掌，四位助手在周围待命。](docs/media/cover.webp)
+[![一拍即合。两张头像靠近击掌，四位助手在周围待命。](docs/media/cover.webp)](https://github.com/BlackRasion/dsh-chat-avatars/releases/download/v0.3.0/one-beat-720p.mp4)
+
+<p align="center"><a href="https://github.com/BlackRasion/dsh-chat-avatars/releases/download/v0.3.0/one-beat-720p.mp4">《一拍即合》宣传片 · 1 分 44 秒</a>　·　<a href="https://github.com/BlackRasion/dsh-chat-avatars/releases/download/v0.3.0/one-beat-1080p60.mp4">下载 1080p60</a></p>
 
 在对话中看见 AI 正在思考、查找资料还是等你确认。分派任务时，协作栏会显示谁还在忙。收到结果，一架小纸飞机把工作交回主 AI。
 
@@ -15,21 +17,21 @@
 
 需要 **DeepSeek Harness Web**。插件声明支持 0.3.0-rc.2 起的版本，本次安装验证使用 0.3.0-rc.4。插件包名沿用 `dsh-chat-avatars`。
 
-1. 在 DSH 中打开 **插件 → 添加插件**。粘贴本仓库地址，确认来源与版本后安装。若显示 0.1.x，请取消并改用下方的本地安装。
-2. 在「已安装插件」中找到蓝底白鲸图标的 **头像工坊**，确认已启用。回到对话，点标题栏头像，或进入 **设置 → 头像工坊**。
+1. 在 DSH 中打开 **插件 → 添加插件**。粘贴本仓库地址，确认来源与版本后安装。本次正式版为 0.3.0。若仍显示 0.1.x，请取消并改用下方的本地安装。
+2. 在「已安装插件」中找到蓝发鲸尾图标的 **头像工坊**，确认已启用。回到对话，点标题栏头像，或进入 **设置 → 头像工坊**。
 3. 选一套团队头像，点 **保存**。打开同一工作区的其他会话，头像会跟着你走。
 
 ```text
 https://github.com/BlackRasion/dsh-chat-avatars
 ```
 
-**本地安装**　从 [Releases](https://github.com/BlackRasion/dsh-chat-avatars/releases) 获取已构建的安装包。解压 ZIP 后，在添加插件窗口填入含 `package.json` 的插件目录的绝对路径。保留安装目录。使用命令行时，将下面的路径替换为下载的 `.tgz` 绝对路径。
+**本地安装**　下载已构建的 [0.3.0 安装包](https://github.com/BlackRasion/dsh-chat-avatars/releases/download/v0.3.0/dsh-chat-avatars-0.3.0.zip)。解压 ZIP 后，在添加插件窗口填入含 `package.json` 的插件目录的绝对路径。保留安装目录。使用命令行时，将下面的路径替换为下载的 `.tgz` 绝对路径。
 
 ```sh
-dsh plugin --profile web add "file:/absolute/path/dsh-chat-avatars-0.3.0-rc.1.tgz"
+dsh plugin --profile web add "file:/absolute/path/dsh-chat-avatars-0.3.0.tgz"
 ```
 
-**升级与卸载**　先在头像库导出配置。DSH 提示同名冲突时，先移除旧插件再安装新版。0.1.x 的旧设置不会自动迁移。命令行移除用 `dsh plugin --profile web remove dsh-chat-avatars`。其他 profile 请替换 `web`。
+**升级与卸载**　从头像工坊升级时，先在头像库导出配置。0.1.x 的设置不会自动迁移，请保留原图并记录设置。DSH 提示同名冲突时，先移除旧插件再安装新版。命令行移除用 `dsh plugin --profile web remove dsh-chat-avatars`。其他 profile 请替换 `web`。
 
 ## 试试这三件事
 
