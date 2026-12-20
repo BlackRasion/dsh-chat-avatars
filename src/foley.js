@@ -1,7 +1,7 @@
 import { sunday } from './sunday.js'
 
-// Approved layers per contact in milliseconds and Hz. Alternatives stay in the review tool.
-export function bubble(x, u, noise, rise = .82) {
+// Approved layers per contact in milliseconds and Hz.
+function bubble(x, u, noise, rise = .82) {
   const phase = x * (1 + rise * u / 2)
   return Math.sin(phase) + .15 * Math.sin(2 * phase) + .05 * noise
 }
@@ -11,11 +11,11 @@ function fizz(x, u, noise, rise) {
   return bubble(x, u, noise, rise) + fast*(.34*noise + .28*Math.sin(3.02*x))
 }
 
-export function wood(x, u, noise) {
+function wood(x, u, noise) {
   return Math.sin(x) + Math.exp(-9 * u) * (.32 * Math.sin(3.96 * x) + .18 * Math.sin(6.25 * x) + .23 * noise)
 }
 
-export function pixel(x, u) {
+function pixel(x, u) {
   return Math.tanh(2.3 * Math.sin(x)) * (1 - u) + .21 * Math.sin(x / 2)
 }
 
@@ -42,7 +42,7 @@ export function render(rate, cue, power) {
   return synthesize(rate, layers, voice, power)
 }
 
-export function synthesize(rate, layers, voice, power = 0) {
+function synthesize(rate, layers, voice, power = 0) {
   const end = Math.max(...layers.map(([start,, length]) => start + length))
   const out = new Float32Array(Math.ceil(rate * end / 1000))
   let seed = 5723

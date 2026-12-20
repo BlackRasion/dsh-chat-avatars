@@ -2,9 +2,9 @@
 const tau = 2 * Math.PI
 const { sin, exp, min, max, abs } = Math
 const hz = midi => 440 * 2 ** ((midi - 69) / 12)
-export const smooth = x => x * x * (3 - 2 * x)
+const smooth = x => x * x * (3 - 2 * x)
 
-export function phrase(rate, play) {
+function phrase(rate, play) {
   const out = new Float32Array(Math.round(rate * 1.32))
   function tone(at, length, pitch, gain, attack, tail, voice, bend) {
     const start = Math.round(rate * at / 1000)

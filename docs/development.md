@@ -9,7 +9,9 @@ npm ci
 npm run check
 ```
 
-用新版 Chromium 浏览器打开 `dist/live.html` 体验四人、八人、十二人协作、延迟交接和快速回复落款，可勾选试听，或打开生成的 `dist/avatar-studio.html`。在 `live.html` 后加 `#identity` 直接查看同图成员联动。在 `avatar-studio.html` 后加 `#library` 展开头像库，加 `#teams` 可直达协作示例，加 `#play` 可直达互动体验。它直接使用插件编辑器，提供两个示例工作区，离线可用。插件客户端为 `dist/client.js`，复用宿主 React，运行时无第三方安装依赖。[build.mjs](../scripts/build.mjs) 还生成内部评审页 `dist/listen.html`，横向比较同一动作的三个音效候选，留选只在当前页面内有效。贴贴专项试听见 `dist/hug.html`，击掌专项试听见 `dist/clap.html`。按 1–5 试听或依次播放，Esc 停止。击掌页可与拍拍头、长按和旧版击掌原声对照，也可拖动橘猫或只听声音。候选库不进入插件包。GitHub 安装需要仓库中已有 dist/client.js。构建后提交这一个客户端文件，其余输出只留本机。
+用新版 Chromium 浏览器打开 `dist/live.html` 体验四人、八人、十二人协作、延迟交接和快速回复落款，可勾选试听，或打开生成的 `dist/avatar-studio.html`。在 `live.html` 后加 `#identity` 直接查看同图成员联动。在 `avatar-studio.html` 后加 `#library` 展开头像库，加 `#teams` 可直达协作示例，加 `#play` 可直达互动体验。它直接使用插件编辑器，提供两个示例工作区，离线可用。插件客户端为 `dist/client.js`，复用宿主 React，运行时无第三方安装依赖。
+
+[构建脚本](../scripts/build.mjs) 只生成客户端和以上两个离线预览。GitHub 安装直接读取 `dist/client.js`，提交前确认它和源码一致。收尾时删除本轮生成的预览、截图、测试配置及重复包。保留已发布的版本标签和校验清单，勿对 `dist/` 整目录执行清理。
 
 - [编辑器](../src/editor.js)管理草稿、选段和裁剪。[媒体处理](../src/media.js)定义导入预算和视频编码。[图案](../src/art.js)由预览和聊天共用。
 - [客户端入口](../src/client.js)管理生命周期。[会话数据](../src/contract.js)解释工作状态和发送者。[行绑定](../src/rows.js)只订阅当前会话内的消息。

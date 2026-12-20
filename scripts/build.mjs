@@ -63,15 +63,6 @@ await writeFile('dist/avatar-studio.html', `<!doctype html>
 <main></main><p><span id="notice">独立体验版 · 使用示例工作区，保存不会更改 DSH 设置</span>　<a href="?lang=en" target="_blank" rel="noopener">English</a></p>
 <script>${demo.outputFiles[0].text.replaceAll('</script', '<\\/script')}</script></html>`)
 
-// Separate, unshipped sound comparison. Never import alternatives into the client.
-const css = await readFile('src/motion.css', 'utf8')
-for (const page of ['listen', 'hug', 'clap']) {
-  const review = await build({ ...config, entryPoints: ['scripts/' + page + '.js'], write: false })
-  const template = await readFile('scripts/' + page + '.html', 'utf8')
-  await writeFile('dist/' + page + '.html', template.replace('</style>', css + '</style>') +
-    '<script>' + review.outputFiles[0].text.replaceAll('</script', '<\\/script') + '</script></html>')
-}
-
 const live = await build({ ...config, write:false, entryPoints:['scripts/live-demo.js'] })
 await writeFile('dist/live.html', await readFile('scripts/live-demo.html','utf8') +
   '<script>' + live.outputFiles[0].text + '</script></html>')
