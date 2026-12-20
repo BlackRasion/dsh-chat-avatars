@@ -2,7 +2,7 @@
 
 在 **DeepSeek Harness** 里，给自己和 AI 换上会动的头像。等回复时，拍拍 AI 的头，或者把你的头像拖过去，跟它击个掌。
 
-[安装](#安装) · [使用指南](docs/guide.zh.md) · [English](docs/guide.md) · [反馈问题](https://github.com/BlackRasion/dsh-chat-avatars/issues)
+[安装](#安装) · [在 B 站看宣传片](https://www.bilibili.com/video/BV1S8UxztE4x/) · [使用指南](docs/guide.zh.md) · [English](docs/guide.md) · [反馈问题](https://github.com/BlackRasion/dsh-chat-avatars/issues)
 
 ![四个助手并行整理新闻的演示。科技组已完成，纸飞机正飞向主 AI，另外三组还在工作。](docs/media/handoff.webp)
 
@@ -62,12 +62,9 @@ https://github.com/BlackRasion/dsh-chat-avatars
 
 ---
 
-<details>
-<summary>《一拍即合》 · 头像工坊宣传片 · 1 分 44 秒 · 即将在 B 站上线</summary>
+**[在 B 站观看《一拍即合》](https://www.bilibili.com/video/BV1S8UxztE4x/)** · 头像工坊宣传片 · 1 分 44 秒
 
-![《一拍即合》片尾，六个蓝色大肥鱼头像围成星环。](docs/media/cover.webp)
-
-</details>
+[![点击前往 B 站观看《一拍即合》](docs/media/cover.webp)](https://www.bilibili.com/video/BV1S8UxztE4x/)
 
 [版本下载](https://github.com/BlackRasion/dsh-chat-avatars/releases) · [更新记录](CHANGELOG.md) · [开发与测试](docs/development.md) · [MIT 许可](LICENSE)
 
