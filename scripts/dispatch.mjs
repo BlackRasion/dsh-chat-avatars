@@ -108,6 +108,14 @@ export function dispatch(stream) {
     // A DOM marker alone does not prove that the composer didn't clip the flight.
     const plane = page.locator('.av-live .av-flight')
     await plane.waitFor()
+    // Keep the receipt open while DSH schedules the next eight completions.
+    // Only hold the lead's sparkle. The plane and host clock run normally.
+    const sparkle = await plane.evaluateHandle(el => {
+      const mark = el.closest('.av-live').querySelector(':scope > .av-badge .av-cue')
+      const animation = mark.getAnimations()[0]
+      animation.pause()
+      return animation
+    })
     const flight = await plane.evaluate(async el => {
       const animation = el.getAnimations()[0]
       await animation.ready
@@ -140,6 +148,8 @@ export function dispatch(stream) {
     rest.resolve()
     await count('.av-team [data-phase=completed]',12)
     await page.waitForFunction(() => window.receipts.includes('+'))
+    await sparkle.evaluate(animation => animation.play())
+    await sparkle.dispose()
     const receipts = await page.evaluate(() => window.receipts)
     assert.deepEqual(receipts.sort(), [...names.slice(0,4), 'lead', '+'].sort())
     assert.match(await more.getAttribute('title'), /Done 12$/)
