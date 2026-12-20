@@ -5,9 +5,9 @@
   <p><a href="#安装">安装</a> · <a href="docs/guide.zh.md">使用指南</a> · <a href="docs/guide.md">English</a> · <a href="https://github.com/BlackRasion/dsh-chat-avatars/releases">版本下载</a></p>
 </div>
 
-[![一拍即合。两张头像靠近击掌，四位助手在周围待命。](docs/media/cover.webp)](https://github.com/BlackRasion/dsh-chat-avatars/releases/download/v0.3.0/one-beat-720p.mp4)
+![一拍即合。蓝色大肥鱼在落日海滩跳舞，五位伙伴环绕在星空中。](docs/media/cover.webp)
 
-<p align="center"><a href="https://github.com/BlackRasion/dsh-chat-avatars/releases/download/v0.3.0/one-beat-720p.mp4">《一拍即合》宣传片 · 1 分 44 秒</a>　·　<a href="https://github.com/BlackRasion/dsh-chat-avatars/releases/download/v0.3.0/one-beat-1080p60.mp4">下载 1080p60</a></p>
+<p align="center">《一拍即合》· 头像工坊宣传片　｜　1 分 44 秒　·　即将在 B 站上线</p>
 
 在对话中看见 AI 正在思考、查找资料还是等你确认。分派任务时，协作栏会显示谁还在忙。收到结果，一架小纸飞机把工作交回主 AI。
 
