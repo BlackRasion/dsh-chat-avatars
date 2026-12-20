@@ -1,70 +1,40 @@
 {
   "name": "dsh-chat-avatars",
-  "version": "0.1.4",
-  "description": "Chat avatars for the DeepSeek Harness Web GUI: per-workspace avatars, a settings page, import/export, version compatibility and safe degradation.",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/BlackRasion/dsh-chat-avatars.git"
-  },
+  "version": "0.3.0-rc.1",
+  "icon": "./icon.svg",
+  "repository": { "type": "git", "url": "git+https://github.com/BlackRasion/dsh-chat-avatars.git" },
   "homepage": "https://github.com/BlackRasion/dsh-chat-avatars#readme",
-  "bugs": {
-    "url": "https://github.com/BlackRasion/dsh-chat-avatars/issues"
-  },
-  "author": "dsh-chat-avatars contributors",
+  "bugs": "https://github.com/BlackRasion/dsh-chat-avatars/issues",
+  "keywords": ["deepseek-harness", "dsh", "dsh-plugin", "avatar", "subagents"],
+  "description": "Avatar Studio for DeepSeek Harness",
   "type": "module",
   "license": "MIT",
-  "main": "index.js",
-  "engines": {
-    "node": ">=20",
-    "dsh": ">=0.2.1-rc.2 <0.3.0"
-  },
+  "engines": { "dsh": ">=0.3.0-rc.2" },
   "exports": {
     ".": "./index.js",
-    "./client": "./client.js",
-    "./package.json": "./package.json",
-    "./locale/en.json": "./locale/en.json",
-    "./locale/zh.json": "./locale/zh.json",
-    "./icon": "./icon.webp"
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
   },
-  "files": [
-    "index.js",
-    "client.js",
-    "cordis.patch.yml",
-    "locale/en.json",
-    "locale/zh.json",
-    "icon.webp",
-    "README.md",
-    "LICENSE",
-    "CHANGELOG.md"
-  ],
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "check-build": "node scripts/build.mjs --check",
-    "test": "node --test",
-    "check": "npm run check-build && node --check client.js && node --check index.js && npm test"
-  },
-  "keywords": [
-    "dsh",
-    "deepseek-harness",
-    "dsh-plugin",
-    "avatars",
-    "web-ui"
-  ],
+  "files": ["index.js", "dist/client.js", "cordis.patch.yml", "icon.svg", "locale/*.json", "docs/guide*.md"],
   "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
+    "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-locale"
-      ]
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-chat", "@deepseek-ai/dsh-client-ui-session", "@deepseek-ai/dsh-client-ui-session-status", "@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-ui-workspace"]
     }
   },
-  "publishConfig": {
-    "access": "public"
-  }
+  "scripts": {
+    "prepublishOnly": "npm run check && git diff --exit-code HEAD -- dist/client.js",
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-isolation=none \"tests/*.test.mjs\"",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "verify:team": "npm run build && node scripts/smoke.mjs --team",
+    "verify:package": "npm run build && node scripts/smoke.mjs --package",
+    "bench": "npm run build && node scripts/performance.mjs",
+    "showcase": "npm run build && node scripts/showcase.mjs",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": { "esbuild": "0.25.12", "playwright": "1.56.1" }
 }

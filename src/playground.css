@@ -1,0 +1,96 @@
+#play-view {
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:24px;padding:24px 26px;align-items:start;
+}
+#scene{
+  scroll-margin-block:12px;
+  border-radius:18px;position:relative;border:1px solid var(--line);
+  background:linear-gradient(135deg,var(--tint),var(--wash) 72%);
+}
+.stage-bar,.stage-lines>div,.click-row,.switch{display:flex;align-items:center;gap:10px}
+.stage-bar{justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}
+.stage-lines{display:grid;gap:26px;padding:32px 18px}
+.stage-lines .me div,.stage-lines .ai div{
+  background:var(--paper);border-radius:15px 15px 15px 4px;
+  line-height:1.5;padding:10px 14px;box-shadow:0 2px 7px #21315a09;
+}
+.stage-lines .me div{background:var(--active);color:var(--paper);border-radius:15px 15px 4px 15px}
+#scene button.av-face:disabled{opacity:1}
+#scene button.av-face:active{transform:none}
+#play-view fieldset{border:0;padding:0;min-width:0;margin:0}
+#play-view label{margin:0;cursor:pointer}
+#play-view input{accent-color:var(--blue);margin:0;cursor:pointer;flex:none}
+#play-view input:disabled{cursor:default}
+#play-view fieldset:disabled,#play-view label:has(>input:disabled){opacity:.55}
+#play-view fieldset:disabled label{opacity:1}
+#acts,#states{display:grid;gap:6px}
+#play-view #acts{grid-template-columns:repeat(6,minmax(max-content,1fr));margin:12px 0}
+#acts button,#states button{
+  background:var(--wash);font-size:12px;padding:10px 2px;gap:4px;
+  border:1px solid transparent;flex-direction:column;line-height:1.45;
+}
+#acts button{padding-block:8px;user-select:none}
+#acts .av-action-icon{color:var(--accent);height:22px;width:22px}
+#acts button:last-child svg{color:var(--muted)}
+#acts button:enabled:hover,#states button:enabled:hover,#states [aria-pressed=true]{
+  color:var(--accent);background:var(--tint);border-color:var(--blue)
+}
+#guide,.play-settings small{display:block;line-height:1.6}
+.simulation{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+#play-view #states{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+#states button{padding:8px 1px;flex-direction:row}
+#states button svg{color:var(--accent);width:15px;height:15px}
+.play-settings{display:grid;gap:12px}
+.play-settings section{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.switch,.click-row{justify-content:space-between}
+.switch strong{font-size:15px}
+.switch input{
+  appearance:none;width:36px;height:21px;background:light-dark(#bcc6d9,#48516a);
+  border-radius:12px;padding:3px;border:0;
+}
+.switch input:checked{background:var(--blue)}
+.switch input::before{
+  content:'';display:block;width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #11224933
+}
+.switch input:checked::before{transform:translateX(15px)}
+@media(prefers-reduced-motion:no-preference){
+  .switch input::before{transition:transform .17s ease}
+  .switch input{transition:background .17s ease}
+}
+@media(forced-colors:active){.switch input{appearance:auto}.switch input::before{display:none}}
+.click-row{font-size:13px;margin-top:14px;flex-wrap:wrap}
+#play-view #click-mode{display:flex;padding:3px;background:var(--wash);border-radius:10px;gap:2px}
+#click-mode label{position:relative;padding:5px 10px;border-radius:8px;color:var(--muted)}
+#click-mode input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#click-mode label:has(:checked){background:var(--paper);color:var(--accent);font-weight:600;box-shadow:0 1px 5px #1324621a}
+#click-mode label:has(:focus-visible){outline:2px solid var(--accent)}
+#play-view .option,#play-view #sound-groups{margin-top:14px}
+#sound-groups{display:grid;gap:10px}
+#sound-groups label,.option{gap:7px}
+.option input,#sound-groups input{width:16px;height:16px}
+.play-settings small{margin-top:8px}
+@container(max-width:740px){
+  #play-view{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}
+  .stage-lines{padding:24px 12px;gap:18px}
+  .stage-lines .me div,.stage-lines .ai div{padding:8px 10px}
+  .play-settings section{padding:13px 14px}
+  .simulation{margin-top:12px;padding-top:12px}
+}
+@container(max-width:400px){
+  #states button{flex-direction:column;white-space:normal;overflow-wrap:anywhere}
+  #play-view{padding:12px}
+  .stage-bar{padding:12px}
+  .stage-lines>div{font-size:13px;gap:6px}
+}
+#scene .av-face.av-dragging{z-index:2;cursor:grabbing}
+#scene .av-ready .av-image{outline:1.5px solid var(--active);outline-offset:3px}
+@container(max-width:740px){#play-view #acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* The fixed hit target stays put while the portrait moves. Restore its
+   keyboard focus outline automatically when it lands. */
+#scene .av-face:is(.av-airborne,.av-dragging){outline:none}
+#scene .av-airborne{z-index:2}
+#scene #from-me .av-airborne{z-index:3}
+@media(prefers-reduced-motion:no-preference){
+  .stage-lines>div>div{transition:opacity .16s ease}
+  .stage-lines:has(.av-airborne,.av-dragging)>div>div,.stage-lines .me:has(.av-guest)>div{opacity:0}
+}

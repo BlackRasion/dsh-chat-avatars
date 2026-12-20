@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+  <defs>
+    <linearGradient id="ocean" x1="0.16" y1="0" x2="0.78" y2="1">
+      <stop stop-color="#389aff"/>
+      <stop offset=".53" stop-color="#345cf5"/>
+      <stop offset="1" stop-color="#4e39d5"/>
+    </linearGradient>
+    <linearGradient id="foam" x1="0" y1="0.2" x2="0.5" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e2f7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="36" fill="url(#ocean)"/>
+  <path fill="#88cfff" d="M25 78C38 100 74 80 98 74c-6 16-24 26-46 25l-17 8c-3 1-5-1-4-4l2-10Z"/>
+  <path fill="url(#foam)" d="M16 65C16 44 31 30 52 30c21 0 32 16 37 35 4-3 6-7 7-12 1-4 5-5 7-1 3 5 3 11 1 15 5-1 9 0 12 2 3 2 2 5-1 7-6 4-13 5-20 3C85 92 66 96 50 93L32 102c-3 1-5-1-4-4l3-10C21 83 16 75 16 65Z"/>
+  <path fill="#2745ad" d="M33 56a4.6 4.6 0 0 1 9.2 0v5a4.6 4.6 0 1 1-9.2 0Zm27 0a4.6 4.6 0 0 1 9.2 0v5a4.6 4.6 0 1 1-9.2 0Z"/>
+  <path d="M45 70q6 7 12 0" fill="none" stroke="#2745ad" stroke-width="4.7" stroke-linecap="round"/>
+  <path fill="#ffdf83" d="M89 13q1-4 3 0c3 11 5 13 15 16q4 2 0 4c-10 3-12 5-15 15q-2 4-4 0c-3-10-5-12-15-15q-4-2 0-4c10-3 13-5 16-16Z"/>
+</svg>

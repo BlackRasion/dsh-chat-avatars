@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "聊天头像",
-    "description": "在聊天中为用户与 AI 消息显示可配置头像，支持全局默认与按工作区覆盖。"
+    "title": "头像工坊",
+    "description": "给你和 AI 团队换上动态头像，看见工作进度，拖近头像击个掌。",
+    "detail": "docs/guide.zh.md"
   }
 }

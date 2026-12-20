@@ -1,0 +1,168 @@
+<header>
+  <img class="logo" alt="">
+  <h2>头像工坊</h2>
+  <div id="sections" role="group" aria-label="工坊页面">
+    <button id="personal" aria-controls="edit-view" aria-pressed="true">个人头像</button>
+    <button id="teams" aria-controls="team-view" aria-pressed="false">团队套装</button>
+    <button id="pages" aria-controls="play-view" aria-pressed="false">互动体验</button>
+  </div>
+  <select id="workspace" aria-label="工作区"></select>
+  <button id="theme" title="切换浅色与深色" aria-label="切换浅色与深色">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 0 0 16Z"/></svg>
+  </button>
+  <button id="close" title="关闭" aria-label="关闭" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</header>
+<section id="team-view" hidden>
+  <h2>给团队选一套头像</h2>
+  <small>新成员自动分配头像。切换套装会保留你的头像和成员自定义头像。</small>
+  <div id="packs"></div>
+  <label hidden><input id="team-lead" type="checkbox"><span></span></label>
+  <label class="agent-size">子智能体头像大小<input id="agent" type="range"><output></output></label>
+  <section id="collab">
+    <div class="scene-tabs">
+      <h3>协作示例</h3>
+      <div role="group" aria-label="协作示例">
+        <button id="working" aria-pressed="true">子会话工作中</button>
+        <button id="reports" aria-pressed="false">主对话收信</button>
+      </div>
+    </div>
+    <div class="request"><span>帮我策划一场海边观星夜。</span><i data-face="user"></i></div>
+    <div class="brief"><i data-face="assistant"></i><span>我让三位伙伴分头准备。</span></div>
+    <div id="missions"></div>
+    <div id="try-team"></div>
+    <small id="context"></small>
+  </section>
+  <details id="roster">
+    <summary><strong id="roster-title"></strong><b id="member-count"></b><small>最近活跃优先</small></summary>
+    <label id="filter-row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="member-filter" placeholder="搜索名称或短码" aria-label="搜索名称或短码">
+    </label>
+    <div id="members"></div>
+    <p id="empty">还没有可显示的成员。现在选好套装，第一位成员发言时就会戴上新头像。</p>
+  </details>
+</section>
+<main id="edit-view">
+  <section>
+    <h3 id="member-heading" hidden></h3>
+    <nav aria-label="编辑对象">
+      <button data-role="user"><i data-face="user"></i>我</button>
+      <button data-role="assistant"><i data-face="assistant"></i>主 AI</button>
+    </nav>
+    <div id="board">
+      <button id="favorite" aria-label="收藏当前头像"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg></button>
+      <div id="crop" tabindex="0" role="group" aria-label="滚轮缩放，拖动或使用方向键调整位置">
+        <video hidden muted playsinline></video>
+      </div>
+      <small id="hint">滚轮缩放 · 拖动调整位置</small>
+    </div>
+    <div class="row zoom">
+      <button id="minus" aria-label="缩小">−</button>
+      <input type="range" id="zoom" aria-label="缩放" min="1" max="4" step=".01" value="1">
+      <button id="plus" aria-label="放大">＋</button>
+      <output id="scale">100%</output>
+      <button id="center">复位</button>
+    </div>
+    <div id="trim" hidden>
+      <label>起点<input id="start" type="range" min="0" step=".01"><output></output></label>
+      <label>时长<input id="length" type="range" min=".2" step=".01"><output></output></label>
+      <div class="row"><button id="cancel">取消视频</button><button class="primary" id="convert">生成循环</button></div>
+    </div>
+    <button id="upload"><svg viewBox="0 0 24 24"><path d="M12 15V4m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>上传图片或视频</button>
+    <input type="file" id="file" hidden accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm">
+    <small id="budget"></small>
+    <button id="discover" hidden>
+      <span id="lineup" aria-hidden="true"></span>
+      <span><strong id="collection-name"></strong><small>试换团队套装，预览协作效果</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </section>
+  <aside>
+    <h3>对话预览 <button id="try-five" aria-controls="play-view">试试击掌<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></h3>
+    <div id="appearance" role="group" aria-label="工作区共用外观">
+      <label>头像大小<input id="diameter" type="range"><output></output></label>
+      <label>头像圆角<input id="radius" type="range"><output></output></label>
+    </div>
+    <article>
+      <div class="me"><div>今天从哪里开始？</div><i data-face="user"></i></div>
+      <div class="ai"><i data-face="assistant"></i><div>从你最想做的那件事开始。<br>我来帮你拆成几步。</div></div>
+      <div class="me"><div>好，就这么办。</div><i data-face="user"></i></div>
+    </article>
+    <h3><select id="collection" aria-label="选择图集"><option value="landscape">风景系列</option></select><button id="reset">恢复默认图</button></h3>
+    <div id="gallery"></div>
+    <details id="library">
+      <summary>头像库<small id="shelf-size"></small></summary>
+      <div class="shelf-tabs">
+        <button id="favorites">收藏</button><button id="history">历史</button>
+        <button id="clear-history" hidden>清空历史</button>
+      </div>
+      <div id="shelf"></div>
+      <small id="shelf-empty"></small>
+      <div class="row"><button id="import-pack">导入配置</button><button id="export-pack">导出配置</button></div>
+      <input id="pack-file" type="file" hidden accept=".avatar">
+      <label><input type="checkbox" id="with-members">导出成员头像及会话编号</label>
+      <small>备份含当前配置、收藏、历史及裁剪外画面。导入前请先保存或撤销修改。</small>
+    </details>
+    <small class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM9 12l2 2 4-5"/></svg>仅保存在此浏览器，按工作区独立使用。</small>
+  </aside>
+</main>
+<section id="play-view" hidden>
+  <div class="play-demo">
+    <div id="scene">
+      <div class="stage-bar"><strong>对话预览</strong><span id="indicator"></span></div>
+      <div class="stage-lines">
+        <div id="from-me" class="me"><div>来，碰个头。</div></div>
+        <div id="from-ai" class="ai"><div>我在。准备好了。</div></div>
+      </div>
+    </div>
+    <fieldset id="acts" aria-label="试试动作">
+      <button data-kind="tap">轻碰</button><button data-kind="echo">呼应</button>
+      <button data-kind="duet">合拍</button><button data-kind="five">击掌</button><button data-kind="visit">贴贴</button>
+      <button data-kind="stop">停止</button>
+    </fieldset>
+    <small id="guide">把你的头像拖向主 AI，亮圈后松手击掌。</small>
+    <div class="simulation">
+      <h3>工作状态 <span>模拟预览</span></h3>
+      <fieldset id="states" aria-label="模拟预览"></fieldset>
+    </div>
+  </div>
+  <div class="play-settings">
+    <section>
+      <label class="switch"><strong>头像互动</strong><input type="checkbox" role="switch" id="actions-on"></label>
+      <div class="click-row">
+        <span>点击头像时</span>
+        <fieldset id="click-mode" aria-label="点击头像时">
+          <label><input type="radio" name="click" value="pat">拍拍头</label>
+          <label><input type="radio" name="click" value="menu">打开菜单</label>
+        </fieldset>
+      </div>
+      <label class="option" hidden><input type="checkbox" id="pair-pat">双人蓄力（长按时另一方跟着蹲下）</label>
+      <label class="option"><input type="checkbox" id="auto-relay">自动播放交接动画</label>
+    </section>
+    <section>
+      <label class="switch"><strong>互动音效</strong><input type="checkbox" role="switch" id="sound-on"></label>
+      <fieldset id="sound-groups" aria-label="互动音效">
+        <label><input type="checkbox" id="pat-sound">拍拍头与长按</label>
+        <label><input type="checkbox" id="action-sound">其他动作和主 AI 完成提示</label>
+        <label><input type="checkbox" id="handoff-sound">子智能体自动交接（仅前台）</label>
+      </fieldset>
+      <small id="sound-hint">开启后可分别设置拍拍头、其他动作和自动交接。</small>
+    </section>
+    <section>
+      <label class="switch"><strong>工作状态</strong><input type="checkbox" role="switch" id="status-on"></label>
+      <label class="option"><input type="checkbox" id="live-on">在输入框上方显示协作栏</label>
+      <small id="state-hint">主 AI 和子智能体的进度集中显示在协作栏。</small>
+    </section>
+  </div>
+</section>
+<footer>
+  <span id="status" role="status"></span>
+  <button id="undo">撤销</button>
+  <button id="save" class="primary">保存</button>
+</footer>
+<dialog id="discard" aria-labelledby="discard-title">
+  <h3 id="discard-title">放弃尚未保存的修改？</h3>
+  <form method="dialog" class="row">
+    <button autofocus value="keep">继续编辑</button>
+    <button class="primary" value="discard">放弃并关闭</button>
+  </form>
+</dialog>

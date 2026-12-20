@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Chat Avatars",
-    "description": "Shows a configurable avatar beside user and assistant messages, with global defaults and per-workspace overrides."
+    "title": "Avatar Studio",
+    "description": "Give your AI team animated avatars, follow their progress and drag two avatars together for a high five.",
+    "detail": "docs/guide.md"
   }
 }

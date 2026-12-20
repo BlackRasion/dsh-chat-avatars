@@ -1,0 +1,157 @@
+[data-av-role] {
+  position: relative;
+  --av-side: var(--av-diameter);
+  padding-inline-start: calc(var(--av-side) + 8px);
+  min-block-size: var(--av-side);
+}
+[data-av-role="user"] {
+  padding-inline: 0 calc(var(--av-side) + 8px);
+}
+[data-av-role] > button.av-face,
+[data-av-role="agent"]:not(:has(> .av-member))::before {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-start: 0;
+}
+[data-av-role="user"] > button.av-face { inset-inline: auto 0 }
+[data-av-child] [data-av-role="assistant"],[data-av-child] [data-av-role="continuation"] { --av-side:var(--av-agent) }
+[data-av-role="agent"] { --av-side: var(--av-agent); min-block-size: calc(var(--av-side) + 14px) }
+[data-av-role="agent"]:not(:has(> .av-member))::before {
+  content: "";
+  width: var(--av-side);
+  height: var(--av-side);
+  pointer-events: none;
+  background-image: linear-gradient(140deg, #7891ff 50%, #4d6bfe 50%);
+  border-radius: 50% 50% 50% 15%;
+}
+[data-av-role] > button.av-member { cursor:pointer }
+button.av-launch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  min-width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button.av-launch:hover { background: color-mix(in srgb, currentColor 7%, transparent) }
+dialog.av-dialog {
+  width: min(820px, 96vw);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: 0 20px 80px #13262a30;
+  overscroll-behavior: contain;
+}
+dialog.av-dialog:not([open]) { display: none }
+dialog.av-dialog::backdrop { background: #0d1c2d66 }
+[data-av-role="continuation"] { min-block-size: 0 }
+
+/* The dock owns live status. Leave both other portraits interactive. */
+.av-launch[data-av-compact] .av-caption,
+.av-launch[data-av-compact] .av-ring::after {display:none}
+.av-dock {align-self:center;width:min(calc(100% - 28px),var(--dsh-chat-content-width,880px));container-type:inline-size}
+.av-live {
+  display:flex; align-items:center; flex:none; box-sizing:border-box;
+  width:fit-content; max-width:100%;
+  margin:8px auto 4px; padding:0 12px; border:1px solid light-dark(#dbe3fe,#39415e);
+  --av-rim:light-dark(#f8faff,#1e2230);background:var(--av-rim); color:light-dark(#202d52,#edf1ff);
+  border-radius:20px; box-shadow:0 3px 14px #0b1c4d0d;
+}
+.av-toggle {
+  flex:none;align-self:flex-start;display:grid;place-items:center;width:24px;height:24px;
+  margin:6px 0 0 6px;padding:0;cursor:pointer;border:0;border-radius:8px;
+  color:light-dark(#53669a,#a9bae6);background:transparent;
+}
+.av-toggle:is(:hover,:focus-visible){background:light-dark(#e4ebff,#343f67)}
+.av-toggle:focus-visible{outline:2px solid #6482ff}
+.av-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.av-collapsed .av-toggle {align-self:center;margin-top:0}
+.av-collapsed .av-toggle svg {transform:rotate(180deg)}
+.av-live.av-collapsed {padding:0 6px;border-radius:15px}
+.av-live.av-collapsed > .av-badge {--av-side:24px;padding:7px 4px;font-size:12px}
+.av-collapsed .av-more {margin-left:6px;min-width:30px;height:24px;font-size:12px}
+.av-live > .av-badge {flex:none; padding:12px 6px; --av-side:clamp(34px,var(--av-diameter),42px); font-size:14px}
+.av-live .av-portrait {width:var(--av-side);height:var(--av-side);background:none}
+.av-live > .av-badge bdi,.av-team:empty {display:none}
+.av-team {
+  display:flex;gap:16px;padding:12px 0; margin-inline-start:16px;
+  --av-side:var(--av-agent);
+}
+:is(.av-team,.av-roster) .av-badge {display:grid; grid-template-columns:auto auto; gap:2px 10px; flex:none}
+:is(.av-team,.av-roster) .av-portrait {grid-row:1/3}
+:is(.av-team,.av-roster) bdi {display:flex;max-width:8em;min-width:0;white-space:pre}
+:is(.av-team,.av-roster) bdi span {overflow:hidden;text-overflow:ellipsis}
+:is(.av-team,.av-roster) .av-caption {font-size:11px;padding:0;background:none}
+:is(.av-team,.av-roster) .av-caption svg {width:13px;height:13px}
+.av-badge[data-phase=working] {--tone:light-dark(#3657d8,#a6baff)}
+@media(prefers-reduced-motion:no-preference){
+  .av-live > .av-badge[data-phase=working] .av-ring::after,
+  .av-launch[data-phase=working] .av-ring::after {animation:av-focus 2s ease-in-out infinite}
+}
+.av-team .av-badge[hidden],.av-more[hidden],.av-team:not(:has(> :not([hidden]))) {display:none}
+.av-compact .av-badge {display:flex;position:relative}
+.av-compact bdi,.av-compact .av-caption span,.av-compact [data-phase=working] .av-caption {display:none}
+.av-compact .av-caption {position:absolute;right:-6px;bottom:-5px;background:light-dark(white,#1e2230);padding:2px}
+.av-more {position:relative;overflow:visible;transform-origin:center bottom;padding:0;min-width:36px;height:32px;margin-left:12px;border:0;border-radius:12px;background:light-dark(#e4ebff,#343f67);color:light-dark(#2a49cc,#cfdbff);font:600 13px system-ui;cursor:pointer}
+.av-roster {
+  --av-side:var(--av-agent);position:fixed;inset:auto;margin:0;box-sizing:border-box;
+  width:min(320px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;
+  --av-rim:light-dark(#fff,#202434);background:var(--av-rim);color:inherit;border:1px solid light-dark(#dee5fb,#3b4261);
+  border-radius:18px;box-shadow:0 8px 32px #0a163833;padding:10px 18px;
+}
+.av-roster > .av-badge {padding:10px 0;grid-template-columns:auto minmax(0,1fr) auto;display:grid}
+.av-roster .av-portrait {grid-row:auto}
+.av-roster bdi {max-width:none}
+@container (max-width:270px){.av-live > .av-badge .av-caption span {display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .av-team > .av-badge {animation:av-arrive .26s ease-out}
+  @keyframes av-arrive {from{transform:translateY(4px);opacity:0}}
+}
+.av-live .av-cue.av-flight {
+  position:fixed;inset:0 auto auto 0;width:24px;height:20px;margin:0;padding:0;border:0;
+  background:transparent;overflow:visible;transform-origin:center;offset-rotate:auto 40deg;
+}
+.av-live .av-flight svg {stroke:#294eb1;filter:drop-shadow(0 1px 1px #fff)}
+.av-seal {position:absolute;inset:-29%;pointer-events:none;z-index:2}
+.av-seal svg {display:block;width:100%;height:100%;overflow:visible}
+.av-seal svg > * {transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+  .av-live.av-fold {animation:av-fold .28s cubic-bezier(.55,0,.83,.38) forwards}
+  @keyframes av-fold {from{clip-path:inset(0 round 20px)}to{opacity:0;transform:translateY(5px) scale(.92);clip-path:inset(0 50% round 20px)}}
+}
+
+[data-av-role=user] > .av-working {
+  display:flex; width:fit-content; gap:14px; margin-block:14px 5px;
+  --av-side:var(--av-diameter);
+}
+[data-av-child] [data-av-role=user] > .av-working {--av-side:var(--av-agent)}
+
+/* Upper left leaves the lower status and message code unobstructed. */
+.av-face[data-sign] .av-image::before{
+  content:"";position:absolute;z-index:1;left:0;top:0;transform:translate(-48%,-48%);
+  width:clamp(10px,37%,15px);aspect-ratio:1;pointer-events:none;border-radius:50%;
+  box-shadow:0 0 0 1.5px var(--av-rim,light-dark(#fff,#18191e));
+  background:var(--av-emblem) center/76% no-repeat,linear-gradient(145deg,var(--av-glint),var(--av-enamel))
+}
+[data-av-role="agent"].av-related{border-radius:10px;background:light-dark(#5273ff0e,#96b5ff12)}
+/* The status ring owns the outer contour. Keep the hover cue inside it. */
+.av-live .av-face:is(:hover,.av-related) .av-image{
+  box-shadow:inset 0 0 0 1px light-dark(#3657d899,#eff5ffc2);
+}
+
+/* DSH rows can clip, scroll and form independent stacking contexts. */
+.av-face :is(.av-image,.av-five)[popover] {
+  position:fixed;inset:auto;margin:0;border:0;padding:0;overflow:visible;
+  pointer-events:none;max-width:none;max-height:none;
+}
+.av-face .av-five[popover]{background:transparent}
+.av-face :is(.av-image,.av-five)[popover]::backdrop {background:transparent;pointer-events:none}
+[data-av-role] .av-face:is(.av-dragging,.av-airborne){outline:none}
+[data-av-role] .av-ready .av-image{outline:1.5px solid #6e8bff;outline-offset:3px}

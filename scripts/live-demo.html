@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头像工坊 · 主对话协作预览</title>
+<style>
+body{background:#151518;color:#eeeef4;color-scheme:dark;font:16px/1.7 system-ui;margin:0}
+main{margin:auto;max-width:960px;padding:24px 16px}
+header,footer{font-size:13px;color:#afb4c6}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+nav button{border:none;border-radius:10px;padding:9px 15px;background:#292a32;cursor:pointer}
+nav button[aria-pressed=true]{background:#405ce4;color:white}
+label{font-size:14px;color:#c1c9e1}article{min-height:224px}
+article>div{margin:18px 0}
+#answer,#dispatch{padding-top:6px}
+[data-chat-flow-kind=user]{text-align:right}
+p{display:inline-block;border-radius:18px;background:#30323e;padding:8px 14px;margin:0}
+[data-composer-seat]{display:flex;flex-direction:column;justify-content:end;min-height:172px}
+#reports>div{margin:12px 0;line-height:40px;font-size:14px;color:#d0d9ed}
+footer{background:#25262c;border-radius:22px;padding:20px;margin-top:8px}
+</style>
+<main data-conversation-session="parent">
+<header>头像工坊　/　主对话协作模拟　·　十二人并行时，悬停成员头像查看关联，点击头像可互动</header>
+<nav><button>思考</button><button>四人并行</button><button>科技组交接</button><button>八人并行</button><button>十二人并行</button><button>快速回复与落款</button></nav>
+<label><input type="checkbox" id="sound" checked> 互动音效</label>　<label><input type="checkbox" id="handoffSound"> 子智能体自动交接音</label>　<label><input type="checkbox" id="pat"> 点击拍拍头（右键打开菜单）</label>
+<article>
+<div data-chat-node-key="question" data-chat-flow-kind="user" data-chat-turn="1"><p>帮我分不同方向整理本周新闻。</p></div>
+<div id="dispatch" data-chat-node-key="start" data-chat-flow-kind="assistant-step" data-chat-turn="1">收到。我会请团队成员并行调研，回来后一起核对。</div>
+<div id="answer" data-chat-node-key="end" data-chat-flow-kind="assistant-step" data-chat-turn="1">各组材料都收到了。下面按时政、科技、财经和文化整理。</div>
+<section id="reports"></section></article>
+<div data-composer-seat><footer>离线模拟 · 不会发出消息或启动智能体</footer></div>
+</main>
